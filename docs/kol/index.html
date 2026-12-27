@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-KlS9C3AtwJNfC2FceS67F64lHkWfM9jPSLBHdVSU594=' 'sha256-YEmZuE9cX6Usp2QpFqsd/r+45QzuFvdG9hzX5xppOCE='; script-src-attr 'none'; style-src 'self' 'sha256-23dbYnbHwDA+8PBH+v/SGMRyJL5uU6oAWwwKSS4IPZE='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-MadsJpozXglKIGIAbAl+7afCL9jJ3F5f98mcYAd52FM=' 'sha256-MBTdWTqbaNyxZBsXvUy933olpNfmafjH3K9DLh9d1J4='; script-src-attr 'none'; style-src 'self' 'sha256-23dbYnbHwDA+8PBH+v/SGMRyJL5uU6oAWwwKSS4IPZE='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kolkata in 60 seconds? · Gully Rush</title>
 <meta name="theme-color" content="#172744">
@@ -1701,7 +1701,7 @@ dialog.voiceBooth[open]{display:flex;flex-direction:column}
   }
   const summary=data=>[
     data[driver]&&data[driver].credits.toLocaleString('en-IN')+' credits',
-    data[garage]&&Object.keys(data[garage].laps).length+' track bests',
+    data[garage]&&Object.keys(data[garage].laps).length+' track best'+(Object.keys(data[garage].laps).length===1?'':'s'),
     data[street]&&data[street].level+' bosses',
     data[keys[3]]&&'Quick Play',data[keys[4]]&&'City Cup',data[keys[5]]&&'local board times'
   ].filter(Boolean).join(' · ');
@@ -1768,7 +1768,7 @@ dialog.voiceBooth[open]{display:flex;flex-direction:column}
   function problem(message){
     modal('Progress not imported',message)('Back to game');
   }
-  function review(text,fromPopup){
+  function review(text,fromPopup,confirmAgain=false){
     let data, original;
     try { data=decode(text) }
     catch {return problem('Choose a valid Gully Rush progress file from the old site.')}
@@ -1799,13 +1799,13 @@ dialog.voiceBooth[open]{display:flex;flex-direction:column}
       location.reload();
     }
     const conflict=original.some(v=>v!==null);
-    if(fromPopup&&!conflict)return apply();
+    if(fromPopup&&!conflict&&!confirmAgain)return apply();
     const action=modal(conflict?'Replace existing progress?':'Import progress?',
       summary(data)+(conflict?'. This replaces matching records on this device, including any better scores in them.':'. Your game will reload.'));
     action(conflict?'Replace and reload':'Import and reload',apply,true);
     if(conflict)action('Download current save first',()=>{
       try{const previous=snapshot().data;if(!Object.keys(previous).length)throw Error();
-        download(previous);review(text,false)}
+        download(previous);review(text,fromPopup,true)}
       catch{problem('Unable to download this save. No progress was replaced.')}
     });
     action('Cancel');
@@ -1821,7 +1821,25 @@ dialog.voiceBooth[open]{display:flex;flex-direction:column}
     picker.click();
   }
   if(location.origin===old){
-    if(document.getElementById('move'))movePage();
+    if(document.getElementById('move')){
+      // Retire only the old Gully Rush caches after the move page and script
+      // have both loaded. Leave progress, private recordings and other apps alone.
+      const leave = async () => {
+        try {
+          const names = await caches.keys();
+          await Promise.all(names.filter(k=>k.startsWith('gully-rush-offline-')).map(k=>caches.delete(k)));
+          const reg = await navigator.serviceWorker?.getRegistration('/');
+          if (reg && reg.scope===old+'/' &&
+              [reg.active,reg.waiting,reg.installing].some(w=>w?.scriptURL===old+'/sw.js'))
+            await reg.unregister();
+        } catch { /* Retry at the next successful navigation. */ }
+      };
+      if(typeof caches==='undefined')movePage();
+      else {
+        // Never hold up an invitation when browser storage is blocked.
+        Promise.race([leave(),new Promise(done=>setTimeout(done,1200))]).then(movePage);
+      }
+    }
     return;
   }
   window.RushTransfer=Object.freeze({open});
@@ -15151,6 +15169,29 @@ void main() {
      f.addColorStop(0,'#fffffa');f.addColorStop(.48,'#fff5dfaa');f.addColorStop(1,'#dce2f000');
      g.fillStyle=f;g.fillRect(0,0,96,96)
    });
+   // Reuse the city furniture texture pool. These are local, non-interactive signs.
+   const gameBoard=highway=>paint('arcade-'+highway,512,288,g=>{
+     const ink=highway?'#19193f':'#073c38',accent=highway?'#ff8841':'#ffd05d';
+     g.fillStyle='#162332';g.fillRect(0,0,512,288);
+     g.fillStyle=accent;g.fillRect(6,6,500,276);
+     g.fillStyle=ink;g.fillRect(13,13,486,262);
+     g.fillStyle=highway?'#ff5b4d':'#53ddad';
+     g.beginPath();g.arc(91,144,66,0,Math.PI*2);g.fill();
+     if(highway){
+       g.fillStyle=ink;g.beginPath();g.moveTo(43,210);g.lineTo(82,107);
+       g.lineTo(100,107);g.lineTo(139,210);g.fill();
+       g.fillStyle='#fff8df';g.fillRect(88,118,6,18);g.fillRect(85,150,12,36)
+     }else{
+       g.fillStyle=ink;g.fillRect(52,95,78,114);g.fillRect(68,84,46,12);
+       g.fillStyle='#fff8df';
+       for(const x of [64,96])for(const y of [108,138])g.fillRect(x,y,22,19);
+       g.fillStyle=accent;g.fillRect(78,172,26,37)
+     }
+     g.textAlign='center';g.fillStyle='#fff8df';g.font='900 106px system-ui';
+     g.fillText(highway?'HIGHWAY':'PG',327,132,310);
+     g.fillStyle=accent;g.font='italic 900 118px system-ui';
+     g.fillText(highway?'RUSH':'TYCOON',327,248,310)
+   });
    const sign=(s,street)=>paint('sign'+s+street,480,118,g=>{
      g.fillStyle='#14223b';g.fillRect(0,0,480,118);
      g.fillStyle=s?'#ffc416':'#fff5de';g.fillRect(5,5,470,108);
@@ -15626,7 +15667,15 @@ void main() {
        const sight=landmark||side<0&&(rows?.[i+1]?.special||rows?.[i+2]?.special);
        const busy=run.city==='Bengaluru'&&j%9===0||run.city==='Kolkata'&&side<0&&j%12===0||delhi&&j%12===0;
        if(!sight&&!busy){
-         if(dusk&&art?.cart&&j%2===0){
+         // Every 598 m, reserve a planting bay outside the guardrail.
+         if(side===1&&i%26===8){
+           const q=z-6,xc=curve(q)+7.75;
+           facade(gameBoard(i%52===34),xc,5.4,-depth*q,4.8,2.7,dir(q)-.21);
+           block(xc,2.09,-depth*q,.22,4.04,.22,0x273048)
+         }else if(side===1&&i%26===7){
+           // The preceding tree would hide both the game name and nearby route signs.
+           if(plant?.garden&&!reducedDetail)gardenRail(z,side)
+         }else if(dusk&&art?.cart&&j%2===0){
            facade(art.cart(run.city,j%4===0?1:0),x1+side*8.15,1.95,-dz*depth,3.9,3.61,a)
          }else if(plant?.visible){
            plantTree(plant,z+plant.offset,side);
@@ -15637,7 +15686,7 @@ void main() {
        if(dusk&&side<0&&j%4===0&&!sight&&art?.lanterns&&!(run.city==='Kolkata'&&j%9===4)){
          facade(art.lanterns(run.city),x,7.55,-depth*z,16.2,3.37,a)
        }
-       if(plant?.wired&&!sight&&!reducedDetail)cable(z,side);
+       if(plant?.wired&&!sight&&!reducedDetail&&!(side===1&&(i%26===7||i%26===8)))cable(z,side);
        facade(streetlights[dusk||rain?1:0],x+side*6.74,3.075,-z*depth,2.04*side,5.83,a);
        const bend=run.track?.bend(i*23+22)??run.bend;
        const arrow=abs(bend)>.33&&Math.sign(bend)===-side;

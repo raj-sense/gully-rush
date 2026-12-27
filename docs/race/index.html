@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-UvdSYru27zvFfRCXwh9gMIpqlU/qKWrqJ8wy/T7jk/w='; script-src-attr 'none'; style-src 'self' 'sha256-ZgSjVbE//5POquqg31TsbpoAySJIGpZ5MhIxeGVJWJ4='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-+JZ+T5POYjTGlEISJ7XCkSRrcnk6OAkSMEg474DK2Ek='; script-src-attr 'none'; style-src 'self' 'sha256-ZgSjVbE//5POquqg31TsbpoAySJIGpZ5MhIxeGVJWJ4='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gully Rush City Cup · Beat 60 seconds</title>
 <meta name="description" content="Race for Bengaluru, Kolkata, Mumbai or Delhi in the weekly City Cup. Beat 60 seconds to earn a point. Free browser racing, no sign-in.">
@@ -288,7 +288,7 @@ body main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px
   }
   const summary=data=>[
     data[driver]&&data[driver].credits.toLocaleString('en-IN')+' credits',
-    data[garage]&&Object.keys(data[garage].laps).length+' track bests',
+    data[garage]&&Object.keys(data[garage].laps).length+' track best'+(Object.keys(data[garage].laps).length===1?'':'s'),
     data[street]&&data[street].level+' bosses',
     data[keys[3]]&&'Quick Play',data[keys[4]]&&'City Cup',data[keys[5]]&&'local board times'
   ].filter(Boolean).join(' · ');
@@ -355,7 +355,7 @@ body main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px
   function problem(message){
     modal('Progress not imported',message)('Back to game');
   }
-  function review(text,fromPopup){
+  function review(text,fromPopup,confirmAgain=false){
     let data, original;
     try { data=decode(text) }
     catch {return problem('Choose a valid Gully Rush progress file from the old site.')}
@@ -386,13 +386,13 @@ body main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px
       location.reload();
     }
     const conflict=original.some(v=>v!==null);
-    if(fromPopup&&!conflict)return apply();
+    if(fromPopup&&!conflict&&!confirmAgain)return apply();
     const action=modal(conflict?'Replace existing progress?':'Import progress?',
       summary(data)+(conflict?'. This replaces matching records on this device, including any better scores in them.':'. Your game will reload.'));
     action(conflict?'Replace and reload':'Import and reload',apply,true);
     if(conflict)action('Download current save first',()=>{
       try{const previous=snapshot().data;if(!Object.keys(previous).length)throw Error();
-        download(previous);review(text,false)}
+        download(previous);review(text,fromPopup,true)}
       catch{problem('Unable to download this save. No progress was replaced.')}
     });
     action('Cancel');
@@ -408,7 +408,25 @@ body main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px
     picker.click();
   }
   if(location.origin===old){
-    if(document.getElementById('move'))movePage();
+    if(document.getElementById('move')){
+      // Retire only the old Gully Rush caches after the move page and script
+      // have both loaded. Leave progress, private recordings and other apps alone.
+      const leave = async () => {
+        try {
+          const names = await caches.keys();
+          await Promise.all(names.filter(k=>k.startsWith('gully-rush-offline-')).map(k=>caches.delete(k)));
+          const reg = await navigator.serviceWorker?.getRegistration('/');
+          if (reg && reg.scope===old+'/' &&
+              [reg.active,reg.waiting,reg.installing].some(w=>w?.scriptURL===old+'/sw.js'))
+            await reg.unregister();
+        } catch { /* Retry at the next successful navigation. */ }
+      };
+      if(typeof caches==='undefined')movePage();
+      else {
+        // Never hold up an invitation when browser storage is blocked.
+        Promise.race([leave(),new Promise(done=>setTimeout(done,1200))]).then(movePage);
+      }
+    }
     return;
   }
   window.RushTransfer=Object.freeze({open});

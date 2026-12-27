@@ -26,3 +26,18 @@ self.addEventListener('fetch', event => {
     return response || Response.error();
   })());
 });
+
+// Keep the old game's status indicator accurate until a successful online move.
+self.addEventListener('message', event => {
+  const port=event.ports?.[0];
+  if(!port || !['offline-check','offline-repair'].includes(event.data))return;
+  event.waitUntil((async()=>{
+    const required=['/','/blr/','/kol/','/mum/','/del/','/race/','/manifest.webmanifest'];
+    for(const key of await releases()){
+      const cache=await caches.open(key);
+      const existing=new Set((await cache.keys()).map(item=>item.url));
+      if(required.every(path=>existing.has(new URL(path,self.location.origin).href)))return true;
+    }
+    return false;
+  })().then(ok=>port.postMessage(ok),()=>port.postMessage(false)));
+});

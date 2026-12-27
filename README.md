@@ -66,6 +66,8 @@ Run `node build.mjs` and `node --test tests/*.cjs`. Copy the contents of `public
 
 ## Inside the game
 
+Look for PG Tycoon and Highway Rush on roadside boards. The game draws both signs locally, with no ad network, tracking or links to tap while driving.
+
 - [Route geometry](src/routes.js) feeds the map and [race simulation](src/race.js) from the same road points, sampled by distance.
 - [Quick Play](src/quick.js) cuts 2.5, 3 and 3.5 km segments from mapped routes. The [regression test](tests/quick-play.cjs) checks 360 sprint selections, simulates three finishes and verifies streaks across midnight.
 - [Three.js racing](src/three-race.js) and [Web Audio](src/audio.js) turn steering, drift and throttle inputs into visible and audible feedback.

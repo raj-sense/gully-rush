@@ -106,7 +106,7 @@
   }
   const summary=data=>[
     data[driver]&&data[driver].credits.toLocaleString('en-IN')+' credits',
-    data[garage]&&Object.keys(data[garage].laps).length+' track bests',
+    data[garage]&&Object.keys(data[garage].laps).length+' track best'+(Object.keys(data[garage].laps).length===1?'':'s'),
     data[street]&&data[street].level+' bosses',
     data[keys[3]]&&'Quick Play',data[keys[4]]&&'City Cup',data[keys[5]]&&'local board times'
   ].filter(Boolean).join(' · ');
@@ -173,7 +173,7 @@
   function problem(message){
     modal('Progress not imported',message)('Back to game');
   }
-  function review(text,fromPopup){
+  function review(text,fromPopup,confirmAgain=false){
     let data, original;
     try { data=decode(text) }
     catch {return problem('Choose a valid Gully Rush progress file from the old site.')}
@@ -204,13 +204,13 @@
       location.reload();
     }
     const conflict=original.some(v=>v!==null);
-    if(fromPopup&&!conflict)return apply();
+    if(fromPopup&&!conflict&&!confirmAgain)return apply();
     const action=modal(conflict?'Replace existing progress?':'Import progress?',
       summary(data)+(conflict?'. This replaces matching records on this device, including any better scores in them.':'. Your game will reload.'));
     action(conflict?'Replace and reload':'Import and reload',apply,true);
     if(conflict)action('Download current save first',()=>{
       try{const previous=snapshot().data;if(!Object.keys(previous).length)throw Error();
-        download(previous);review(text,false)}
+        download(previous);review(text,fromPopup,true)}
       catch{problem('Unable to download this save. No progress was replaced.')}
     });
     action('Cancel');
@@ -226,7 +226,25 @@
     picker.click();
   }
   if(location.origin===old){
-    if(document.getElementById('move'))movePage();
+    if(document.getElementById('move')){
+      // Retire only the old Gully Rush caches after the move page and script
+      // have both loaded. Leave progress, private recordings and other apps alone.
+      const leave = async () => {
+        try {
+          const names = await caches.keys();
+          await Promise.all(names.filter(k=>k.startsWith('gully-rush-offline-')).map(k=>caches.delete(k)));
+          const reg = await navigator.serviceWorker?.getRegistration('/');
+          if (reg && reg.scope===old+'/' &&
+              [reg.active,reg.waiting,reg.installing].some(w=>w?.scriptURL===old+'/sw.js'))
+            await reg.unregister();
+        } catch { /* Retry at the next successful navigation. */ }
+      };
+      if(typeof caches==='undefined')movePage();
+      else {
+        // Never hold up an invitation when browser storage is blocked.
+        Promise.race([leave(),new Promise(done=>setTimeout(done,1200))]).then(movePage);
+      }
+    }
     return;
   }
   window.RushTransfer=Object.freeze({open});

@@ -2,7 +2,7 @@
 // persist visits, invitation URLs, API responses, voice recordings or saves.
 'use strict';
 const PREFIX = 'gully-rush-pages-offline-';
-const RELEASE = PREFIX + 'ccd471eb1d345481';
+const RELEASE = PREFIX + 'db4db46098c198c2';
 const FILES = new Set(["/gully-rush/","/gully-rush/race/","/gully-rush/blr/","/gully-rush/kol/","/gully-rush/mum/","/gully-rush/del/","/gully-rush/manifest.webmanifest","/gully-rush/credits.html","/gully-rush/credits.css","/gully-rush/logo.svg","/gully-rush/three-license.txt","/gully-rush/favicon.ico","/gully-rush/app-icons/icon-192.png","/gully-rush/app-icons/icon-512.png","/gully-rush/app-icons/maskable-512.png","/gully-rush/app-icons/apple-touch-icon.png","/gully-rush/gr-fronts.webp","/gully-rush/gr-port.webp","/gully-rush/gr-panorama.webp","/gully-rush/gr-grove.webp","/gully-rush/gr-clouds.webp","/gully-rush/el-drift.mp3","/gully-rush/el-nitro.mp3","/gully-rush/el-engine.mp3","/gully-rush/blr.webp","/gully-rush/del.webp","/gully-rush/kolkata-city.webp","/gully-rush/race-blr.jpg","/gully-rush/race-kol.jpg","/gully-rush/race-mum.jpg","/gully-rush/race-del.jpg","/gully-rush/drive-v100.mp3","/gully-rush/call-59f45346204913be.mp3","/gully-rush/call-0c585c079d8a46a8.mp3","/gully-rush/call-e8adf317aaa9fbfd.mp3","/gully-rush/call-04e8dbf4a087bd93.mp3","/gully-rush/call-8508e5942e29eb65.mp3","/gully-rush/call-caebc18283a67208.mp3"]);
 const PAGES = new Set(['', 'race/', 'blr/', 'kol/', 'mum/', 'del/'].map(p=>'/gully-rush/'+p));
 const tags = new Set(['v', 'src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']);

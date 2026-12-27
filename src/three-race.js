@@ -417,6 +417,29 @@
      f.addColorStop(0,'#fffffa');f.addColorStop(.48,'#fff5dfaa');f.addColorStop(1,'#dce2f000');
      g.fillStyle=f;g.fillRect(0,0,96,96)
    });
+   // Reuse the city furniture texture pool. These are local, non-interactive signs.
+   const gameBoard=highway=>paint('arcade-'+highway,512,288,g=>{
+     const ink=highway?'#19193f':'#073c38',accent=highway?'#ff8841':'#ffd05d';
+     g.fillStyle='#162332';g.fillRect(0,0,512,288);
+     g.fillStyle=accent;g.fillRect(6,6,500,276);
+     g.fillStyle=ink;g.fillRect(13,13,486,262);
+     g.fillStyle=highway?'#ff5b4d':'#53ddad';
+     g.beginPath();g.arc(91,144,66,0,Math.PI*2);g.fill();
+     if(highway){
+       g.fillStyle=ink;g.beginPath();g.moveTo(43,210);g.lineTo(82,107);
+       g.lineTo(100,107);g.lineTo(139,210);g.fill();
+       g.fillStyle='#fff8df';g.fillRect(88,118,6,18);g.fillRect(85,150,12,36)
+     }else{
+       g.fillStyle=ink;g.fillRect(52,95,78,114);g.fillRect(68,84,46,12);
+       g.fillStyle='#fff8df';
+       for(const x of [64,96])for(const y of [108,138])g.fillRect(x,y,22,19);
+       g.fillStyle=accent;g.fillRect(78,172,26,37)
+     }
+     g.textAlign='center';g.fillStyle='#fff8df';g.font='900 106px system-ui';
+     g.fillText(highway?'HIGHWAY':'PG',327,132,310);
+     g.fillStyle=accent;g.font='italic 900 118px system-ui';
+     g.fillText(highway?'RUSH':'TYCOON',327,248,310)
+   });
    const sign=(s,street)=>paint('sign'+s+street,480,118,g=>{
      g.fillStyle='#14223b';g.fillRect(0,0,480,118);
      g.fillStyle=s?'#ffc416':'#fff5de';g.fillRect(5,5,470,108);
@@ -892,7 +915,15 @@
        const sight=landmark||side<0&&(rows?.[i+1]?.special||rows?.[i+2]?.special);
        const busy=run.city==='Bengaluru'&&j%9===0||run.city==='Kolkata'&&side<0&&j%12===0||delhi&&j%12===0;
        if(!sight&&!busy){
-         if(dusk&&art?.cart&&j%2===0){
+         // Every 598 m, reserve a planting bay outside the guardrail.
+         if(side===1&&i%26===8){
+           const q=z-6,xc=curve(q)+7.75;
+           facade(gameBoard(i%52===34),xc,5.4,-depth*q,4.8,2.7,dir(q)-.21);
+           block(xc,2.09,-depth*q,.22,4.04,.22,0x273048)
+         }else if(side===1&&i%26===7){
+           // The preceding tree would hide both the game name and nearby route signs.
+           if(plant?.garden&&!reducedDetail)gardenRail(z,side)
+         }else if(dusk&&art?.cart&&j%2===0){
            facade(art.cart(run.city,j%4===0?1:0),x1+side*8.15,1.95,-dz*depth,3.9,3.61,a)
          }else if(plant?.visible){
            plantTree(plant,z+plant.offset,side);
@@ -903,7 +934,7 @@
        if(dusk&&side<0&&j%4===0&&!sight&&art?.lanterns&&!(run.city==='Kolkata'&&j%9===4)){
          facade(art.lanterns(run.city),x,7.55,-depth*z,16.2,3.37,a)
        }
-       if(plant?.wired&&!sight&&!reducedDetail)cable(z,side);
+       if(plant?.wired&&!sight&&!reducedDetail&&!(side===1&&(i%26===7||i%26===8)))cable(z,side);
        facade(streetlights[dusk||rain?1:0],x+side*6.74,3.075,-z*depth,2.04*side,5.83,a);
        const bend=run.track?.bend(i*23+22)??run.bend;
        const arrow=abs(bend)>.33&&Math.sign(bend)===-side;

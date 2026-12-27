@@ -121,7 +121,25 @@ for(const text of ['{','x'.repeat(70000),JSON.stringify({format:'gully-rush-v1',
   const {to,from,payload}=connect();
   to.receive(from,old,{...payload,text});assert.deepEqual(to.result(),{});
 }
+{
+  const {to,from,payload}=connect({[driver]:{credits:999}});
+  to.location.hash='';
+  to.receive(from,old,payload);
+  to.nodes.find(el=>el.textContent==='Download current save first').onclick();
+  assert(!to.reload);
+  to.nodes.filter(el=>el.textContent==='Replace and reload').at(-1).onclick();
+  assert.equal(to.location.href,base+'kol/?src=test#quick');
+  assert(to.reload);assert.deepEqual(to.result(),save);
+}
 async function filesAndWorker(){
+  const retiring=page(old+'/kol/?src=test#quick',save);
+  const deleted=[];let unregistered=false;
+  retiring.caches={keys:async()=>['gully-rush-offline-01','another-app'],delete:async name=>deleted.push(name)};
+  retiring.navigator={serviceWorker:{getRegistration:async()=>({scope:old+'/',active:{scriptURL:old+'/sw.js'},unregister:async()=>{unregistered=true}})}};
+  retiring.start();await new Promise(done=>setImmediate(done));
+  assert.deepEqual(deleted,['gully-rush-offline-01']);assert(unregistered);
+  assert.deepEqual(retiring.result(),save);assert(!retiring.redirect);
+  assert.equal(retiring.elements.play.href,base+'kol/?src=test#quick');
   const to=page(base).start();
   to.RushTransfer.open();
   const picker=to.nodes.find(el=>el.tag==='input');
