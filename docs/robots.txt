@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /gully-rush/
+Sitemap: https://raj-sense.github.io/gully-rush/sitemap.xml

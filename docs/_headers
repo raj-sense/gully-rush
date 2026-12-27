@@ -1,0 +1,16 @@
+/*
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'sha256-UvdSYru27zvFfRCXwh9gMIpqlU/qKWrqJ8wy/T7jk/w=' 'sha256-KlS9C3AtwJNfC2FceS67F64lHkWfM9jPSLBHdVSU594=' 'sha256-YEmZuE9cX6Usp2QpFqsd/r+45QzuFvdG9hzX5xppOCE='; script-src-attr 'none'; style-src 'self' 'sha256-ZgSjVbE//5POquqg31TsbpoAySJIGpZ5MhIxeGVJWJ4=' 'sha256-23dbYnbHwDA+8PBH+v/SGMRyJL5uU6oAWwwKSS4IPZE='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=(), accelerometer=(self), gyroscope=(self)
+  Strict-Transport-Security: max-age=31536000
+  Cache-Control: public, max-age=0, must-revalidate
+
+/gully-rush/manifest.webmanifest
+  Content-Type: application/manifest+json
+/gully-rush/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Service-Worker-Allowed: /gully-rush/

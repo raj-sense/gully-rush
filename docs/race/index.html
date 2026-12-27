@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-UvdSYru27zvFfRCXwh9gMIpqlU/qKWrqJ8wy/T7jk/w='; script-src-attr 'none'; style-src 'self' 'sha256-ZgSjVbE//5POquqg31TsbpoAySJIGpZ5MhIxeGVJWJ4='; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gully-rush-india.netlify.app; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gully Rush City Cup · Beat 60 seconds</title>
+<meta name="description" content="Race for Bengaluru, Kolkata, Mumbai or Delhi in the weekly City Cup. Beat 60 seconds to earn a point. Free browser racing, no sign-in.">
+<link rel="canonical" href="https://raj-sense.github.io/gully-rush/race/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gully Rush">
+<meta property="og:title" content="Gully Rush City Cup · Which city can beat 60 seconds?">
+<meta property="og:description" content="Pick Bengaluru, Kolkata, Mumbai or Delhi. Race for your city in the weekly Gully Rush City Cup.">
+<meta property="og:url" content="https://raj-sense.github.io/gully-rush/race/">
+<meta property="og:image" content="https://raj-sense.github.io/gully-rush/rush-india.jpg">
+<meta property="og:image:alt" content="An auto races over a bridge in Gully Rush">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08152b">
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 3% 35%,#065d813b,transparent 55%),radial-gradient(ellipse at 100% 34%,#a0256d38,transparent 55%),#08152b;color:#fff;min-height:100vh;text-align:center;font:500 16px/1.4 system-ui,sans-serif}
+main{max-width:1330px;margin:auto;padding:18px clamp(14px,3.5vw,36px) 28px}a{color:inherit;text-decoration:none}header,nav,.stats{display:flex;align-items:center;justify-content:space-between}header img{display:block;width:clamp(140px,23vw,206px);height:auto}.all{font-size:14px;color:#dceaff;padding:10px 0;font-weight:700}
+.flag{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#ffcf37;margin:16px 0 5px}
+.flag:before,.flag:after{content:"";width:39px;height:12px;background:repeating-conic-gradient(#ffcf37 0 25%,transparent 0 50%) 0 /12px 12px;transform:skew(-16deg)}
+h1,h2,p{margin:0}h1,h2,.go{font-style:italic;font-weight:950;line-height:1.1;letter-spacing:-.048em}h1{font-size:clamp(28px,6.7vw,62px)}em,.rule strong{color:#ffcf37}.rule{margin:10px auto;max-width:95%;font-size:clamp(14px,2.1vw,18px);color:#e3edff}
+.match{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 24px}.team{--accent:#6af2ff;display:block;overflow:hidden;text-align:left;border:1px solid #447594;border-radius:22px;background:linear-gradient(140deg,#163d5a,#101e38);box-shadow:0 10px 26px #0003;transition:transform .18s,border-color .18s}
+#kol{--accent:#ff9fcc;background:linear-gradient(140deg,#452744,#171e3c);border-color:#995374}
+#mum{--accent:#ffda71;background:linear-gradient(140deg,#553824,#211f36);border-color:#916738}
+#del{--accent:#7ff8bd;background:linear-gradient(140deg,#125341,#112037);border-color:#388875}
+.match .team.leading{border-color:var(--accent)!important;box-shadow:0 0 0 2px var(--accent),0 5px 28px #0006}
+.progress{font-weight:750;font-size:14px;color:#97f3d4;margin:-8px 0 16px}
+.mine{position:absolute;right:6px;top:6px;background:#0c1b38f2;color:var(--accent);font-size:12px;font-weight:900;border-radius:6px;padding:4px 7px}
+.shot{position:relative;background:#0c1930}.shot img{width:100%;aspect-ratio:1.65;display:block;object-fit:cover;object-position:50% 60%}.shot b{position:absolute;left:15px;bottom:9px;padding:4px 9px;border-radius:6px;font-weight:800;background:#08152bec;font-size:13px;color:#fff}
+.caption{padding:15px 16px 16px}h2{color:var(--accent);font-size:clamp(27px,3.5vw,37px)}.caption p{font-size:14px;color:#deedff;margin-top:4px}
+.stats{border-top:1px solid #ffffff25;margin:15px 0 12px;padding:12px 0 3px;justify-content:start}
+.stats div{color:#cad8ed;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.1em;width:45%}
+.stats div+div{border-left:1px solid #ffffff25;padding-left:18px;width:55%}.stats strong{display:block;color:white;font-weight:900;letter-spacing:-.03em;font-size:24px;font-variant-numeric:tabular-nums}
+.go{display:flex;justify-content:space-between;padding:13px 16px;background:var(--accent);color:#0b1933;font-size:clamp(16px,1.5vw,19px);letter-spacing:-.03em;border-radius:10px;box-shadow:inset 0 -3px #07163228}
+.status{margin:12px auto 21px;font-size:15px;font-weight:700;color:#ffda6b}nav{gap:9px;justify-content:center}button,nav a,input{font:700 14px system-ui,sans-serif;border:1px solid #586884;background:#172842;border-radius:10px;color:white;padding:12px 15px;cursor:pointer}#wa{color:#9bffc2;border-color:#387e74;background:#0d3337}input{width:95%;margin:10px auto}footer{font-size:13px;line-height:1.6;color:#afbed5;margin-top:18px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffce3d;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.team:hover{transform:translateY(-3px);border-color:var(--accent)!important}nav a:hover,button:hover,.all:hover{filter:brightness(1.25)}}
+@media(max-width:1099px){
+ main{max-width:850px}.match{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shot img{aspect-ratio:2.55}.caption{padding:11px 15px 14px}.stats{margin:10px 0;padding:6px 0 0}.stats strong{font-size:20px}
+}
+@media(max-width:650px){
+ .progress{font-size:12px;margin:-4px auto 11px}.mine{font-size:10px;padding:2px 5px}
+ .flag{margin-top:10px;font-size:11px}.rule{margin:7px auto;max-width:325px}
+ .match{gap:12px;margin-bottom:16px}.team{border-radius:15px}
+ .shot img{aspect-ratio:1.85;object-position:50% 58%}.shot b{left:6px;bottom:4px;font-size:clamp(10px,2.6vw,12px);padding:3px 5px}
+ .caption{padding:8px 9px 10px}h2{font-size:clamp(20px,5.9vw,26px)}
+ .caption p{line-height:1.22;min-height:2.44em;font-size:clamp(11px,3.18vw,13px);margin:3px 0}
+ .stats{margin:4px 0 9px;padding-top:4px}.stats div,.stats div+div{font-size:9px;letter-spacing:.02em}
+ .stats div+div{padding-left:7px}.stats strong{font-size:clamp(14px,4.1vw,18px)}
+ .go{font-size:clamp(12px,3.6vw,17px);padding:11px 6px;border-radius:7px}
+ .status{font-size:13px;margin:9px auto 14px}nav a,button{font-size:13px;padding:12px 10px}footer{font-size:12px}
+}
+@media(max-width:360px){.match{gap:9px}.caption{padding:7px}.go i{display:none}nav{flex-wrap:wrap}}
+body main{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));padding-left:max(clamp(14px,3.5vw,36px),env(safe-area-inset-left));padding-right:max(clamp(14px,3.5vw,36px),env(safe-area-inset-right))}
+
+/* Common app actions for the garage, route links and City Cup. */
+#homeTools{display:flex;align-items:center;gap:clamp(6px,1vw,12px)}
+#homeTools #records{position:relative;inset:auto}
+[data-game-install]{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:41px;border:2px solid #122345;border-radius:12px;background:linear-gradient(165deg,#214269,#132544);box-shadow:0 3px #0c1632,inset 0 1px #9aefff66;color:#90f7ff;font:800 14px/1.1 system-ui,sans-serif;padding:7px 11px;white-space:nowrap}
+[data-game-install] svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.35;stroke-linecap:round;stroke-linejoin:round}
+[data-game-install]:focus-visible,#installSheet button:focus-visible,#driveGuide button:focus-visible{outline:3px solid #ffd83f;outline-offset:2px}
+[data-offline=ready] #homeTools [data-game-install], [data-offline=ready] .cupOffline{color:#8bffdc}
+[data-offline=ready] .isApp [data-game-install] svg{color:#8bffdc}
+#homeTools [data-game-install]{flex-direction:column;font-size:10px;gap:2px;padding:3px 5px;min-width:44px;height:46px}
+#homeTools [data-game-install] svg{width:18px;height:18px}
+@media(min-aspect-ratio:16/10) and (min-width:1300px){#homeTools [data-game-install]{flex-direction:row;font-size:14px;padding:5px 10px;gap:7px}}
+@media(max-height:510px) and (orientation:landscape){#homeTools [data-game-install]{height:36px;min-height:35px;min-width:38px;padding:2px;font-size:9px;gap:0}#homeTools [data-game-install] svg{width:16px;height:16px}}
+@media(max-width:375px){#menu #records{font-size:12px;min-height:40px}#homeTools{gap:4px}#homeTools [data-game-install]{min-width:36px;height:40px;padding:3px;font-size:9px}#game[data-mode=menu] #actions{gap:4px}}
+#cupInstall{display:flex;gap:8px;justify-content:center;align-items:center;margin:15px auto 0;flex-wrap:wrap}
+#cupInstall button{border:1px solid #417690;background:#173352;font-size:13px}
+#cupInstall .cupOffline{font-size:12px;font-weight:700}
+#installSheet,#driveGuide{position:fixed;inset:0;z-index:30;padding:0;background:none;color:white;width:min(414px,94vw);max-width:96vw;margin:auto;max-height:calc(97dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));border:none;box-sizing:border-box;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;border-radius:24px;font:600 15px/1.45 system-ui,sans-serif;box-shadow:0 20px 80px #02061799;color-scheme:dark}
+#installSheet::backdrop,#driveGuide::backdrop{background:#06132dba}
+#installSheet * ,#driveGuide *{box-sizing:border-box}
+.installCard,.driveCard{position:relative;display:flex;align-items:stretch;flex-direction:column;background:radial-gradient(ellipse at 0 0,#1b557c,transparent 65%),linear-gradient(142deg,#1a315b,#0b1b35);border:2px solid #597ead;padding:23px;box-shadow:inset 0 3px #98d6ff24;border-radius:24px;text-align:center}
+.installCard>img{display:block;border-radius:16px;align-self:center;box-shadow:0 6px 12px #02071755}
+#installSheet button,#driveGuide button{cursor:pointer;display:flex;align-items:center;justify-content:center}
+#installSheet [hidden],#driveGuide [hidden]{display:none!important}
+#installSheet h2,#driveGuide h2{font:italic 950 clamp(24px,6.5vw,32px)/1.15 system-ui,sans-serif;letter-spacing:-.04em;color:#fff;margin:12px 0 6px;text-shadow:0 3px #071934}
+#installSheet p{font-size:14px;color:#ddedff;margin:0;line-height:1.4}
+#installSheet #installClose,#driveGuide #guideClose{display:flex;align-items:center;justify-content:center;color:white;position:absolute;top:9px;right:9px;background:#0a1c38;border-radius:13px;width:40px;height:40px;border:1px solid #54739d;padding:0;line-height:1;font-size:25px}
+#installInstructions{text-align:left;padding-left:22px;font-size:14px;margin:14px 0 0;line-height:1.38}
+#installInstructions li{padding:3px 0 3px 3px}
+#installInstructions li::marker{color:#ffdc62;font-weight:900}
+#installSheet #installConfirm,#driveGuide #guideGo{border-radius:13px;font:italic 950 19px/1 system-ui,sans-serif;background:linear-gradient(#fff175,#ffbd0a);padding:14px 8px 16px;color:#0f213e;margin:16px 0 0;border:0;box-shadow:inset 0 -4px #ee8b00,0 4px #07152c}
+.installOffline{border-top:1px solid #76bcea4a;padding:14px 0 0;margin-top:18px}
+#installSheet .installOffline p{margin-top:5px;font-size:12px;color:#c2d3ed}
+#installStatus{font-size:14px;color:#ffe482}
+#installSheet[data-cache="ready"] #installStatus{color:#7affc8}
+#installSheet #offlineRetry{margin:10px auto 0;background:#142c51;border:1px solid #5acbea;padding:10px 15px;color:#95edff;font-weight:800;border-radius:10px}
+@media(max-height:510px) and (orientation:landscape){#installSheet{width:min(94vw,620px)}.installCard{padding:12px 22px}.installCard>img{display:none}#installSheet h2{margin:2px 32px 4px;font-size:23px}#installInstructions,.installOffline{margin-top:8px}.installOffline{padding-top:8px}}
+/* Share the top row with four garage actions, including narrow phones. */
+@media(max-width:510px){
+ #menu #homeTools #records svg{display:none}
+ #menu #homeTools #records{font-size:clamp(12px,3.7vw,17px);padding:4px 8px;min-height:43px}
+ #homeTools #records span{text-align:center}
+}
+@media(max-width:345px){#menu #homeTools #records{min-height:40px;padding:3px 6px;font-size:12px}}
+@media(orientation:landscape) and (max-aspect-ratio:3/2) and (min-height:540px){
+ #homeTools{flex-direction:column;gap:10px;align-items:stretch}
+ #homeTools [data-game-install]{flex-direction:row;height:39px;min-height:39px;font-size:13px;gap:5px}
+}
+@media(orientation:landscape) and (max-width:770px) and (max-height:539px){
+ #menu #homeTools #records svg{display:none}
+ #menu #homeTools #records{font-size:12px;padding:4px 8px;min-height:36px}
+}
+</style>
+<link rel="manifest" href="/gully-rush/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/gully-rush/app-icons/apple-touch-icon.png">
+<link rel="icon" href="/gully-rush/favicon.ico" sizes="any">
+<meta name="application-name" content="Gully Rush">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gully Rush">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<main>
+  <header>
+    <a href="/gully-rush/" aria-label="Gully Rush home"><img width="805" height="180" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgODA1IDE4MCI+CiA8ZGVmcz4KIDxsaW5lYXJHcmFkaWVudCBpZD0ibWlsayIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuNTQiIHN0b3AtY29sb3I9IiNmZmZlZjMiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI2ZmZTJhOSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjdkOCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmODZjIi8+PHN0b3Agb2Zmc2V0PSIuNDkiIHN0b3AtY29sb3I9IiNmZmNjMWEiLz48c3RvcCBvZmZzZXQ9Ii41MDciIHN0b3AtY29sb3I9IiNmZjlkMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjY0MTEiLz48L2xpbmVhckdyYWRpZW50PgogPGcgaWQ9Imd1bGx5Ij4KIDxwYXRoIGQ9Ik03NSAzM0g0OHYtOEgzMHY1NGgxOVY2NUgzOFY0NWgzOHY0MmwtMTcgMTZIMThMMSA4OFYxNkwxOCAxaDQybDE1IDE0WiIvPgogPHBhdGggZD0iTTgyIDFoMjl2NzZoMTZWMWgyOXY4NWwtMTcgMTdIOTlMODIgODZaIi8+CiA8cGF0aCBkPSJNMTYzIDFoMzB2NzZoMzJ2MjZoLTYyWiIvPgogPHBhdGggZD0iTTIzMSAxaDI5djc2aDMydjI2aC02MVoiLz4KIDxwYXRoIGQ9Ik0yNjggMWgzMWwxMiAzNiAxMi0zNmgzMWwtMjkgNjR2MzhoLTI5VjY1WiIvPgogPC9nPgogPGcgaWQ9InJ1c2giIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiA8cGF0aCBkPSJNMzY4IDFoNTdsMTggMTV2MzRsLTEzIDEyIDE4IDQxaC0zMmwtMTMtMzVoLTZ2MzVoLTI5Wm0yOSAyNHYyMWgxN1YyNVoiLz4KIDxwYXRoIGQ9Ik00NTAgMWgyOXY3NmgxN1YxaDI5djg1bC0xNyAxN2gtNDFsLTE3LTE3WiIvPgogPHBhdGggZD0iTTYwNSAzMmgtMjh2LThoLTE3djEybDQ1IDE2djM1bC0xNiAxNmgtNDJsLTE2LTE1VjcyaDI4djhoMTdWNjhsLTQ1LTE2VjE3bDE3LTE2aDQxbDE2IDE1WiIvPgogPHBhdGggZD0iTTYxMiAxaDI5djM3aDE3VjFoMjl2MTAyaC0yOVY2NGgtMTd2MzloLTI5WiIvPgogPC9nPgogPGcgaWQ9ImJvdGgiPjx1c2UgeGxpbms6aHJlZj0iI2d1bGx5Ii8+PHVzZSB4bGluazpocmVmPSIjcnVzaCIvPjwvZz4KIDwvZGVmcz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc0IDMxKSByb3RhdGUoLTIuNiAzNDUgNTApIHNrZXdYKC0xMCkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogPGcgZmlsbD0iIzEyMjA0NCIgc3Ryb2tlPSIjMTIyMDQ0IiBzdHJva2Utd2lkdGg9IjE2Ij4KIDxwYXRoIGQ9Ik01IDI4aC01OEw1IDM3Wk0zIDQ5aC00M0wzIDU4Wm02ODMgMTJoNTVsLTU1IDl6bTAgMjFoMzdsLTM3IDlaIiBzdHJva2Utd2lkdGg9IjciLz4KIDx1c2UgeGxpbms6aHJlZj0iI2JvdGgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTIpIi8+PHVzZSB4bGluazpocmVmPSIjYm90aCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA2KSIvPjx1c2UgeGxpbms6aHJlZj0iI2JvdGgiLz4KIDwvZz4KIDxwYXRoIGQ9Ik0tMyAyNmgtNTVsNTUgOFptLTEgMjFoLTM0bDM0IDZabTY5NiAxMmg1NGwtNTQgOHptMCAyMWgzM2wtMzMgNloiIGZpbGw9IiNmZmI0MTAiLz4KIDx1c2UgeGxpbms6aHJlZj0iI2JvdGgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgNykiIGZpbGw9IiMzYzU4ODUiIHN0cm9rZT0iIzEzMjA0MyIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiA8dXNlIHhsaW5rOmhyZWY9IiNydXNoIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDcpIiBmaWxsPSIjYzk0MTE4IiBzdHJva2U9IiMxMzIwNDMiIHN0cm9rZS13aWR0aD0iNiIvPgogPHVzZSB4bGluazpocmVmPSIjYm90aCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAzKSIgZmlsbD0iIzI3MzQ1YiIgc3Ryb2tlPSIjMTMyMDQzIiBzdHJva2Utd2lkdGg9IjUiLz4KIDx1c2UgeGxpbms6aHJlZj0iI2d1bGx5IiBmaWxsPSJ1cmwoI21pbGspIiBzdHJva2U9IiMxMzIwNDMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiA8dXNlIHhsaW5rOmhyZWY9IiNydXNoIiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiMxMzIwNDMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiA8cGF0aCBkPSJNMzcyIDlWNWg1Mmw1IDR6bTgyIDBWNWgyMXY0em00NiAwVjVoMjF2NHptNDUgMCA1LTRoMzhsNCA0em03MSAwVjVoMjF2NHptNDYgMFY1aDIxdjRaIiBmaWxsPSIjZmZmZmIxIi8+CiA8cGF0aCBkPSJtNTMgMCAzIDggOSAyLTkgMi0zIDktMy05LTEwLTIgMTAtMnptNDUwIDU4IDMgOCA5IDItOSAyLTMgOS0zLTktOS0yIDktMnoiIGZpbGw9IndoaXRlIi8+CiA8L2c+Cjwvc3ZnPgo=" alt="Gully Rush"></a>
+    <a class="all" href="/gully-rush/">All 30 tracks <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="flag">Weekly City Cup</div>
+  <h1>Race for <em>your city</em></h1>
+  <p class="rule">Beat <strong>60 seconds</strong> and post your guest time to score a point.</p>
+  <p class="status" role="status">Checking this week’s scores…</p>
+  <p class="progress" hidden></p>
+  <div class="match">
+    <a class="team" id="blr" href="/gully-rush/blr/?src=citycup">
+      <div class="shot"><span class="mine" hidden></span><img src="/gully-rush/race-blr.jpg" alt="" fetchpriority="high"><b>5.60 km · Splendor</b></div>
+      <div class="caption"><h2>Bengaluru</h2><p>Indiranagar to Koramangala</p>
+      <div class="stats"><div><strong class="pts">–</strong>Points</div><div><strong class="best">–</strong>Best time</div></div>
+      <span class="go">Race for Bengaluru <i aria-hidden="true">➜</i></span></div>
+    </a>
+    <a class="team" id="kol" href="/gully-rush/kol/?src=citycup">
+      <div class="shot"><span class="mine" hidden></span><img src="/gully-rush/race-kol.jpg" alt="" fetchpriority="high"><b>5.32 km · Auto</b></div>
+      <div class="caption"><h2>Kolkata</h2><p>North Kolkata Food Run</p>
+      <div class="stats"><div><strong class="pts">–</strong>Points</div><div><strong class="best">–</strong>Best time</div></div>
+      <span class="go">Race for Kolkata <i aria-hidden="true">➜</i></span></div>
+    </a>
+    <a class="team" id="mum" href="/gully-rush/mum/?src=citycup">
+      <div class="shot"><span class="mine" hidden></span><img src="/gully-rush/race-mum.jpg" alt="" fetchpriority="high"><b>5.43 km · Stunt taxi</b></div>
+      <div class="caption"><h2>Mumbai</h2><p>Bandra to Worli</p>
+      <div class="stats"><div><strong class="pts">–</strong>Points</div><div><strong class="best">–</strong>Best time</div></div>
+      <span class="go">Race for Mumbai <i aria-hidden="true">➜</i></span></div>
+    </a>
+    <a class="team" id="del" href="/gully-rush/del/?src=citycup">
+      <div class="shot"><span class="mine" hidden></span><img src="/gully-rush/race-del.jpg" alt="" fetchpriority="high"><b>5.47 km · E-bike</b></div>
+      <div class="caption"><h2>Delhi</h2><p>Munirka to Chirag Dilli</p>
+      <div class="stats"><div><strong class="pts">–</strong>Points</div><div><strong class="best">–</strong>Best time</div></div>
+      <span class="go">Race for Delhi <i aria-hidden="true">➜</i></span></div>
+    </a>
+  </div>
+  <nav aria-label="Challenge friends">
+    <a id="wa" rel="noopener noreferrer" target="_blank" href="https://wa.me/?text=Beat%2060%20seconds%20for%20your%20city%21%20https%3A%2F%2Fraj-sense.github.io%2Fgully-rush%2Frace%2F%3Fsrc%3Dwa">Challenge on WhatsApp</a>
+    <button id="copy" type="button">Copy link</button>
+  </nav>
+  <input hidden readonly aria-label="Challenge link" value="https://raj-sense.github.io/gully-rush/race/?src=copy">
+  <div id="cupInstall"><button type="button" data-game-install aria-label="Install Gully Rush" title="Install Gully Rush"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Install</span></button><span class="cupOffline" role="status"></span></div>
+  <footer>Free to play · No sign-in<br>Each guest can score once per city each week. Most points wins.<br>Public guest times are unverified. Scores reset Mondays at midnight IST.</footer>
+</main>
+<dialog id="installSheet" aria-labelledby="installTitle">
+  <div class="installCard">
+    <button type="button" id="installClose" aria-label="Close install guide">×</button>
+    <img src="/gully-rush/app-icons/icon-192.png" alt="" width="68" height="68">
+    <h2 id="installTitle">Install Gully Rush</h2>
+    <p id="installIntro">Launch straight into the garage from your home screen.</p>
+    <ol id="installInstructions"></ol>
+    <button type="button" id="installConfirm" hidden>Install now</button>
+    <div class="installOffline">
+      <strong role="status" id="installStatus">Saving tracks for offline play…</strong>
+      <p>Open the app online once and wait for the ready message. Race solo offline. Live multiplayer, leaderboards and cloud saves need internet.</p>
+      <button type="button" id="offlineRetry" hidden>Retry offline save</button>
+    </div>
+  </div>
+</dialog>
+
+<script>window.RUSH_API='https://gully-rush-india.netlify.app/.netlify/functions/';
+// Runs before the race boots. No saves in URLs, network requests or logs.
+// Only these checked game fields can leave the old origin or enter storage.
+(() => {
+  'use strict';
+  if (typeof location === 'undefined' || typeof window === 'undefined') return;
+  const old = 'https://gully-rush-india.netlify.app', host = 'https://raj-sense.github.io';
+  const base = host + '/gully-rush/', marker = '#gully-transfer', limit = 65536;
+  const garage = 'gully-rush-60', driver = 'gully-rush-driver-100', street = 'gully-streets-200';
+  const keys = [garage, driver, street, 'gully-quick-1000', 'gully-cup-posts-1000', 'gully-board-times-v100'];
+  const routes = 'bridge cooke sol55 bsf double east fly hebbal south north west airport hosur nice full satellite sapa concept square marine sea outer-del gate ring-del kol-north kol-saltlake howrah kol-vip kol-newtown kol-south cup-sea cup-delhi'.split(' ');
+  const rides = ['car','bike','scooter','auto','erickshaw','bus'];
+  const variants = ['sport','delivery','electric','rapido','splendor'];
+  const weather = ['Clear','Dusk','Rain','Fog'];
+  const integer = (n, max) => Number.isSafeInteger(n) && n >= 0 && n <= max;
+  const time = n => Number.isFinite(n) && n >= 0 && n < 18000;
+  const object = v => v && typeof v === 'object' && !Array.isArray(v);
+  function clean(k,v) {
+    if (!object(v)) return;
+    if (k === garage) {
+      const laps={}, lengths={}, out={laps,lengths};
+      for (const id of routes) {
+        const t=v.laps?.[id], d=v.lengths?.[id];
+        if (integer(d,999999) && d>=100 && time(t) && t>=d/140) { laps[id]=t; lengths[id]=d }
+      }
+      if (routes.includes(v.route)) out.route=v.route;
+      if (rides.includes(v.ride)) out.ride=v.ride;
+      if (variants.includes(v.variant)) out.variant=v.variant;
+      if (['Bengaluru','Mumbai','Delhi','Kolkata'].includes(v.city)) out.city=v.city;
+      if (typeof v.mute==='boolean') out.mute=v.mute;
+      if (out.ride || out.route || Object.keys(laps).length) return out;
+    }
+    if (k === driver && integer(v.credits,9999999)) {
+      const out={credits:v.credits};
+      for(const [field,max] of [['finishes',999999],['driver',4],['day',1000000],['week',1000000]])
+        if(integer(v[field],max)) out[field]=v[field];
+      if(weather.includes(v.weather)) out.weather=v.weather;
+      for(const field of ['minuteBest','dayBest']) if(time(v[field])) out[field]=v[field];
+      if(Array.isArray(v.levels)) out.levels=v.levels.slice(0,5).map(n=>integer(n,3)?n:0);
+      if(Array.isArray(v.cup)) out.cup=v.cup.slice(0,3).map(n=>time(n)?n:0);
+      if(Array.isArray(v.tunes)) out.tunes=v.tunes.slice(0,10).map(t=>{
+        const tune={paint:integer(t?.paint,9)?t.paint:0};
+        for(const id of ['engine','tyres','exhaust']) tune[id]=integer(t?.[id],3)?t[id]:0;
+        return tune;
+      });
+      return out;
+    }
+    if (k === street && integer(v.level,4)) {
+      const flags=(list,n)=>Array.from({length:n},(_,i)=>list?.[i]===true);
+      return {level:v.level,preferred:integer(v.preferred,4)?v.preferred:0,
+        arcade:flags(v.arcade,5), badges:flags(v.badges,4)};
+    }
+    if (k==='gully-quick-1000' && integer(v.day,1000000) && integer(v.streak,1000000)
+        && Array.isArray(v.bests) && v.bests.length===3 && v.bests.every(n=>integer(n,1800000))) {
+      return {day:v.day,streak:v.streak,bests:v.bests};
+    }
+    if (!integer(v.week,1000000) || !object(v.times)) return;
+    const times={}, week=v.week;
+    if (k==='gully-cup-posts-1000') {
+      for(const city of ['blr','kol','mum','del']){
+        const n=v.times[city];
+        if(integer(n,5999)&&n>0)times[city]=n;
+      }
+    } else if (k==='gully-board-times-v100') {
+      for(const [index,row] of Object.entries(v.times).slice(-80)){
+        if(!object(row))continue;
+        const {route,cs,penalty,ride,variant,weather:sky,traffic,event,kind}=row;
+        if(!routes.includes(route)||!integer(cs,1800000)||cs===0||!integer(penalty,18000)
+          ||!rides.includes(ride)||!variants.includes(variant)||!weather.includes(sky)
+          ||!['Light','Normal','Heavy'].includes(traffic)||!integer(event,1000000)
+          ||!['track','minute','weekly','daily'].includes(kind))continue;
+        const suffix=kind==='daily'||kind==='minute'?event:'';
+        if(index===week+'/'+route+'/track'||index===week+'/'+route+'/'+kind+suffix)
+          times[index]={route,cs,penalty,ride,variant,weather:sky,traffic,event,kind};
+      }
+    }
+    if (Object.keys(times).length) return {week,times};
+  }
+  function snapshot(){
+    const data={};
+    let skipped=false;
+    for(const key of keys){
+      const raw=localStorage.getItem(key);
+      if(raw===null)continue;
+      try{if(raw.length<=limit)data[key]=clean(key,JSON.parse(raw))}catch{}
+      if(!data[key]){skipped=true;delete data[key]}
+    }
+    return {data,skipped};
+  }
+  const encode=data=>JSON.stringify({format:'gully-rush-v1',data});
+  function decode(text){
+    if(typeof text!=='string'||text.length>limit) throw Error();
+    const {format,data}=JSON.parse(text);
+    if(format!=='gully-rush-v1'||!object(data)||!Object.keys(data).length)throw Error();
+    const out={};
+    for(const [key,value] of Object.entries(data)){
+      if(!keys.includes(key)||!(out[key]=clean(key,value)))throw Error();
+    }
+    return out;
+  }
+  function download(data){
+    const a=document.createElement('a');
+    a.download='gully-rush-progress.json';
+    a.href=URL.createObjectURL(new Blob([encode(data)],{type:'application/json'}));
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  const summary=data=>[
+    data[driver]&&data[driver].credits.toLocaleString('en-IN')+' credits',
+    data[garage]&&Object.keys(data[garage].laps).length+' track bests',
+    data[street]&&data[street].level+' bosses',
+    data[keys[3]]&&'Quick Play',data[keys[4]]&&'City Cup',data[keys[5]]&&'local board times'
+  ].filter(Boolean).join(' · ');
+
+  function movePage(){
+    const code=/^\/(race|kol|blr|del|mum)(?:\/index\.html|\/)?$/.exec(location.pathname)?.[1];
+    const url=base+(code?code+'/':'')+location.search;
+    const target=url+location.hash;
+    const get=id=>document.getElementById(id);
+    get('play').href=target;
+    const note=msg=>{get('status').textContent=msg};
+    let state;
+    try { state=snapshot() }
+    catch {return note('Browser storage is blocked. Allow storage here to copy progress, or play without importing.') }
+    const {data,skipped}=state;
+    if(!Object.keys(data).length){
+      if(!skipped) return location.replace(target);
+      return note('We couldn’t read this save. The original stays here. You can still play on the new site.');
+    }
+    note(summary(data)+(skipped?' · Some records could not be copied.':''));
+    const move=get('move'),backup=get('backup');
+    get('play').textContent='Play without copying';
+    move.hidden=backup.hidden=get('details').hidden=false;
+    backup.onclick=()=>download(data);
+    move.onclick=()=>{
+      let popup;
+      try {popup=window.open(url+marker+location.hash,'_blank')} catch {}
+      const retry=()=>note('Couldn’t connect. Download your progress file, then import it from the new game’s profile.');
+      if(!popup)return retry();
+      move.disabled=true;
+      const timer=setTimeout(()=>{stop();retry()},20000);
+      function stop(){
+        clearTimeout(timer);window.removeEventListener('message',send);move.disabled=false;
+      }
+      function send(e){
+        if(e.origin!==host || e.source!==popup || e.data!=='gully-ready-v1')return;
+        stop();
+        popup.postMessage({type:'gully-copy-v1',text:encode(data)},host);
+        note('Check the new tab to finish. Your original progress stays here.');
+      }
+      window.addEventListener('message',send);
+    };
+  }
+  function modal(title, detail){
+    const panel=document.createElement('dialog');
+    const add=(tag,text)=>{
+      const el=document.createElement(tag);el.textContent=text;panel.append(el);return el;
+    };
+    panel.setAttribute('aria-label',title);
+    Object.assign(panel.style,{background:'#132345',color:'white',font:'600 16px/1.4 system-ui',
+      width:'min(90vw,400px)',maxHeight:'85vh',padding:'22px',border:'2px solid #49658e',
+      borderRadius:'16px',overflow:'auto',textAlign:'left',margin:'auto',pointerEvents:'auto'});
+    add('strong',title).style.fontSize='22px';
+    add('p',detail).style.margin='12px 0';
+    panel.onclose=()=>panel.remove();
+    document.body.append(panel);panel.showModal();
+    return (label,fn,primary=false)=>{
+      const b=add('button',label);
+      Object.assign(b.style,{width:'100%',background:primary?'#ffcb36':'#2c4469',padding:'12px',
+        marginTop:'8px',color:primary?'#142548':'white',borderRadius:'8px',font:'700 16px system-ui'});
+      b.onclick=()=>{panel.close();fn?.()};
+    };
+  }
+  function problem(message){
+    modal('Progress not imported',message)('Back to game');
+  }
+  function review(text,fromPopup){
+    let data, original;
+    try { data=decode(text) }
+    catch {return problem('Choose a valid Gully Rush progress file from the old site.')}
+    const fields=Object.keys(data);
+    try {original=fields.map(k=>localStorage.getItem(k))}
+    catch {return problem('Allow browser storage and try again.')}
+    function apply(){
+      let written=0;
+      try {
+        if(fields.some((k,i)=>localStorage.getItem(k)!==original[i]))
+          return problem('Progress changed in another tab. Please check your latest save before importing.');
+        for(const key of fields){
+          localStorage.setItem(key,JSON.stringify(data[key]));written++;
+        }
+      } catch {
+        try{
+          while(written){
+            const i=--written;
+            if(original[i]===null)localStorage.removeItem(fields[i]);
+            else localStorage.setItem(fields[i],original[i]);
+          }
+        }catch{return problem('Couldn’t finish or undo the import. Keep your original file and free some browser space.')}
+        return problem('Your previous progress is unchanged. Allow storage or free some browser space.');
+      }
+      // Quick Play and other invitation handlers consume the fragment on boot.
+      // Restore the original challenge for the reload that reads the copied save.
+      if(fromPopup)history.replaceState(history.state,'',originalPath);
+      location.reload();
+    }
+    const conflict=original.some(v=>v!==null);
+    if(fromPopup&&!conflict)return apply();
+    const action=modal(conflict?'Replace existing progress?':'Import progress?',
+      summary(data)+(conflict?'. This replaces matching records on this device, including any better scores in them.':'. Your game will reload.'));
+    action(conflict?'Replace and reload':'Import and reload',apply,true);
+    if(conflict)action('Download current save first',()=>{
+      try{const previous=snapshot().data;if(!Object.keys(previous).length)throw Error();
+        download(previous);review(text,false)}
+      catch{problem('Unable to download this save. No progress was replaced.')}
+    });
+    action('Cancel');
+  }
+  function open(){
+    const picker=document.createElement('input');
+    picker.type='file';picker.accept='.json,application/json';
+    picker.onchange=async()=>{
+      const file=picker.files[0];if(!file)return;
+      try{if(file.size>limit)throw Error();review(await file.text(),false)}
+      catch{problem('Choose a Gully Rush progress file smaller than 64 KB.')}
+    };
+    picker.click();
+  }
+  if(location.origin===old){
+    if(document.getElementById('move'))movePage();
+    return;
+  }
+  window.RushTransfer=Object.freeze({open});
+  if(location.origin!==host || !location.pathname.startsWith('/gully-rush/') ||
+     !(location.hash===marker || location.hash.startsWith(marker+'#')))return;
+  const originalPath=location.pathname+location.search+location.hash.slice(marker.length);
+  history.replaceState(history.state,'',originalPath);
+  const source=window.opener;
+  if(!source)return;
+  function ready(fn){
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});
+    else fn();
+  }
+  function receive(e){
+    if(e.origin!==old||e.source!==source||e.data?.type!=='gully-copy-v1')return;
+    window.removeEventListener('message',receive);
+    clearTimeout(timer);
+    window.opener=null;
+    ready(()=>review(e.data.text,true));
+  }
+  const timer=setTimeout(()=>window.removeEventListener('message',receive),30000);
+  window.addEventListener('message',receive);
+  source.postMessage('gully-ready-v1',old);
+})();
+
+;
+(() => {
+  'use strict';
+  const el=selector=>document.querySelector(selector);
+  const cities={blr:'Bengaluru',kol:'Kolkata',mum:'Mumbai',del:'Delhi'};
+  const codes=Object.keys(cities);
+  const src=new URLSearchParams(location.search).getAll('src');
+  if(src.length===1&&'x wa ig yt reddit vibegamer openplayer loveaigame promoteindex indieradar arcadeindex just1more yokily gggames krillionverse playlin ottersplay pwastore pwadirectory avatarplay pwalive copy share'.split(' ').includes(src[0])){
+    for(const code of codes)el('#'+code).href='/gully-rush/'+code+'/?src='+src[0];
+  }
+  const copy=el('#copy'),input=el('input');
+  copy.onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(input.value);
+      copy.textContent='Copied!';
+      setTimeout(()=>{copy.textContent='Copy link'},1900);
+    }catch{input.hidden=false;input.focus();input.select()}
+  };
+  const status=el('.status');
+  function clock(cs){
+    const pad=n=>String(n).padStart(2,'0');
+    return cs===null?'–':Math.floor(cs/6000)+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100);
+  }
+  function progress(){
+    const week=Math.floor((Math.floor((Date.now()+19800000)/86400000)+3)/7);
+    let saved=null;
+    try{saved=JSON.parse(localStorage.getItem('gully-cup-posts-1000'))}catch{}
+    let points=0;
+    for(const code of codes){
+      const cs=saved?.week===week?saved.times?.[code]:null;
+      const tag=el('#'+code+' .mine');
+      tag.hidden=!(Number.isSafeInteger(cs)&&cs>0&&cs<6000);
+      if(!tag.hidden){points++;tag.textContent='✓ You · '+clock(cs)}
+    }
+    const score=el('.progress');
+    score.hidden=!points;
+    if(points)score.textContent=points===codes.length?'All four cities scored this week. Can you beat your time?':
+      'You scored for '+points+' of 4 cities this week';
+  }
+  async function refresh(){
+    progress();
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),6500);
+    try{
+      if(navigator.onLine===false)throw Error();
+      const res=await fetch((window.RUSH_API||'/.netlify/functions/')+'boards?kind=citycup',{
+        cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal
+      });
+      if(!res.ok)throw Error();
+      const scores=await res.json();
+      for(const code of codes){
+        const s=scores[code];
+        if(!Number.isSafeInteger(s.count)||s.count<0||!(s.best===null||Number.isSafeInteger(s.best)&&s.best>0))throw Error();
+      }
+      const order=codes.slice().sort((a,b)=>scores[b].count-scores[a].count);
+      const top=scores[order[0]].count,gap=top-scores[order[1]].count;
+      const leaders=order.filter(code=>scores[code].count===top);
+      for(const code of codes){
+        el('#'+code+' .pts').textContent=scores[code].count.toLocaleString('en-IN');
+        el('#'+code+' .best').textContent=clock(scores[code].best);
+        el('#'+code).className=top&&leaders.includes(code)?'team leading':'team';
+      }
+      if(!top)status.textContent='Who’ll score the first point this week?';
+      else if(gap)status.textContent=cities[order[0]]+' leads by '+gap.toLocaleString('en-IN')+(gap===1?' point':' points');
+      else status.textContent=(leaders.length===2?leaders.map(code=>cities[code]).join(' and '):leaders.length+' cities')+' are tied for first. Break the tie!';
+    }catch{
+      for(const code of codes){
+        el('#'+code).className='team';
+        for(const name of ['.pts','.best'])el('#'+code+' '+name).textContent='–';
+      }
+      status.textContent='Scores unavailable. All four races are open.';
+    }finally{clearTimeout(timer)}
+  }
+  window.addEventListener('pageshow',refresh);
+})();
+
+;
+/* Install is optional and must never hold up the first race. */
+(() => {
+  'use strict';
+  if (!document.getElementById || !window.matchMedia) return;
+  const el=id=>document.getElementById(id);
+  const shell=el('installSheet');
+  if (!shell) return;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const android=/Android/i.test(navigator.userAgent);
+  const launched=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)');
+  let installed=launched.matches || navigator.standalone===true;
+  const promptButton=el('installConfirm'), state=el('installStatus');
+  const openButtons=()=>document.querySelectorAll('[data-game-install]');
+  let deferred=null, registration=null, pending=false, status='waiting';
+  const message={
+    waiting:'Saving tracks for offline play…',
+    ready:'Ready for offline racing',
+    failed:'Offline save incomplete. Reconnect and try again.',
+    unsupported:'Offline storage is unavailable in this browser.'
+  };
+  function showState(value) {
+    status=value;
+    state.textContent=message[value];
+    const cup=document.querySelector('.cupOffline');
+    if(cup)cup.textContent=value==='ready'?message[value]:'';
+    shell.dataset.cache=value;
+    el('offlineRetry').hidden=value!=='failed';
+    document.documentElement.dataset.offline=value;
+  }
+  function paint(){
+    const native=!!deferred && !installed;
+    el('installTitle').textContent=installed?'Gully Rush':'Install Gully Rush';
+    el('installInstructions').hidden=installed || native;
+    el('installIntro').textContent=installed?'Launch from your home screen to race.':
+      'Launch straight into the garage from your home screen.';
+    promptButton.hidden=!native;
+    promptButton.disabled=pending;
+    for(const b of openButtons()){
+      b.title=installed?'Offline racing status':'Install Gully Rush';
+      b.setAttribute('aria-label',b.title);
+      const label=b.querySelector('span');
+      if(label)label.textContent=installed?'Offline':'Install';
+    }
+    document.documentElement.classList.toggle('isApp',installed);
+  }
+  const guide=el('installInstructions');
+  const steps=ios
+    ? ['Open the game in Safari.','Tap Share, then Add to Home Screen.','Turn on Open as Web App if shown and tap Add.']
+    : android
+    ? ['Open the game in Chrome.','Tap ⋮ and choose Install app or Add to Home screen.','If shown, choose Install and create shortcut, then Install.']
+    : ['On iPhone, open in Safari and tap Share → Add to Home Screen.','On Android, open in Chrome and choose Install app from the ⋮ menu.','On a computer, use the install icon in the address bar if available.'];
+  for(const text of steps){
+    const item=document.createElement('li');item.textContent=text;guide.append(item)
+  }
+  window.RushInstall={open:show};
+  function show(){
+    paint();
+    if(!shell.open) shell.showModal();
+    if(status==='ready')check();
+  }
+  el('installClose').onclick=()=>shell.close();
+  shell.addEventListener('click',e=>{if(e.target===shell)shell.close()});
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest?.('[data-game-install]');
+    if(btn){e.preventDefault();show()}
+  });
+  window.addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault(); deferred=e;paint();
+  });
+  window.addEventListener('appinstalled',()=>{
+    installed=true;deferred=null;paint();
+    el('installIntro').textContent='Installed. Look for Gully Rush on your home screen.';
+  });
+  promptButton.onclick=async()=>{
+    if(!deferred || pending)return;
+    const request=deferred;pending=true;promptButton.disabled=true;let accepted=false;
+    try{
+      await request.prompt();
+      const result=await request.userChoice;
+      accepted=result.outcome==='accepted';
+    }catch{/* Manual instructions remain available. */}
+    finally{
+      if(deferred===request)deferred=null;
+      pending=false;paint();
+      if(accepted&&!installed)el('installIntro').textContent='Installation requested. Check your home screen.';
+    }
+  };
+  let lastCheck=0;
+  async function check(){
+    if(!registration?.active)return;
+    const seq=++lastCheck;
+    try{
+      const worker=registration.active;
+      const channel=new MessageChannel();
+      const verified=await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>{channel.port1.close();reject()},8000);
+        channel.port1.onmessage=event=>{
+          clearTimeout(timer);channel.port1.close();resolve(event.data===true)
+        };
+        worker.postMessage('offline-check',[channel.port2]);
+      });
+      if(seq===lastCheck)showState(verified?'ready':'failed')
+    }catch{if(seq===lastCheck)showState('failed')}
+  }
+  async function setup(retry=false){
+    if(!window.isSecureContext||!('serviceWorker' in navigator)){showState('unsupported');return}
+    showState('waiting');
+    try{
+      const sw=navigator.serviceWorker;
+      registration=await sw.register('/gully-rush/sw.js',{scope:'/gully-rush/',updateViaCache:'none'});
+      const watch=()=>{
+        const w=registration.installing;
+        if(!w)return;
+        w.addEventListener('statechange',()=>{
+          if(w.state==='activated')check();
+          if(w.state==='redundant'&&!registration.active)showState('failed');
+        });
+      };
+      registration.onupdatefound=watch;
+      watch();
+      if(registration.active){
+        if(retry && !registration.installing) {
+          // A user-requested retry restores evicted entries in the active cache.
+          const channel=new MessageChannel();
+          const timer=setTimeout(()=>{channel.port1.close();check()},90000);
+          channel.port1.onmessage=()=>{clearTimeout(timer);channel.port1.close();check()};
+          registration.active.postMessage('offline-repair',[channel.port2]);
+        }else await check()
+      }else{
+        sw.ready.then(()=>check()).catch(()=>showState('failed'));
+        setTimeout(()=>{ if(status==='waiting'&&!registration?.active)showState('failed') },90000)
+      }
+    }catch{showState('failed')}
+  }
+  if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('controllerchange',check);
+  el('offlineRetry').onclick=()=>setup(true);
+  window.addEventListener('online',()=>{if(status==='failed')setup(true)});
+  window.addEventListener('load',()=>setup(),{once:true});
+  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+  paint();
+  if(location.hash==='#install')window.addEventListener('load',()=>{
+    history.replaceState(null,'',location.pathname+location.search);
+    show()
+  },{once:true});
+})();
+</script>
+<footer><a href="/gully-rush/credits.html">Credits · © OpenStreetMap contributors</a></footer>
+</body>
+</html>

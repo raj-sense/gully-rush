@@ -1,0 +1,6 @@
+body{background:#08152b;color:#fff;font:1.1rem/1.55 system-ui;margin:0}
+main{max-width:36rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}
+img{max-width:100%;height:auto}
+h1,h2{font-style:italic;line-height:1.15}
+h2{font-size:1.3rem;margin-top:2rem;color:#ffda48}
+a{color:#77e7fa;text-underline-offset:.22em}

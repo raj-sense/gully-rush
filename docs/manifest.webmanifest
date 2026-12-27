@@ -1,0 +1,28 @@
+{
+  "id": "/gully-rush/",
+  "name": "Gully Rush",
+  "short_name": "Gully Rush",
+  "description": "Race through four Indian cities. Pick a ride, jump flyovers and beat your best time on 30 tracks.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "/gully-rush/",
+  "scope": "/gully-rush/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#08152b",
+  "theme_color": "#172744",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/gully-rush/app-icons/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/gully-rush/app-icons/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/gully-rush/app-icons/maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Quick Play", "url": "/gully-rush/#quick" },
+    { "name": "City Cup", "url": "/gully-rush/race/" },
+    { "name": "Bengaluru sprint", "url": "/gully-rush/blr/" },
+    { "name": "Kolkata food run", "url": "/gully-rush/kol/" }
+  ]
+}
